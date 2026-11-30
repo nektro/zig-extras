@@ -12,6 +12,7 @@ pub fn lessThanBy(comptime T: type, comptime field: std.meta.FieldEnum(T)) fn (v
                 if (l == null and r == null) return false;
                 if (l == null and r != null) return true;
                 if (l != null and r == null) return false;
+                if (@typeInfo(@typeInfo(F).optional.child) == .@"enum") return @backingInt(l.?) < @backingInt(r.?);
                 if (l != null and r != null) return l.? < r.?;
                 unreachable;
             }
