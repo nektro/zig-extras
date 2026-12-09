@@ -31,7 +31,7 @@ pub fn BoundedArray(N: usize, T: type) type {
             return self.buf[self.len..];
         }
 
-        pub fn append(self: *@This(), input: []T) void {
+        pub fn append(self: *@This(), input: []const T) void {
             @memcpy(self.rest()[0..input.len], input);
             self.len += input.len;
         }
